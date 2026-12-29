@@ -73,9 +73,10 @@ What this says:
 
 - **Most of the money comes from pricing cards at all.** Either probability bot takes about
   $59 a round from random traders.
-- **Counting is not shown to earn more.** The counter finishes slightly ahead at all three
-  tables, but by less than the margin of error each time. Running it again with `-seed 2`
-  gave the same picture.
+- **Counting earns very little extra.** At 10,000 rounds the counter's lead is inside the
+  margin of error at every table. So one counter then played three hand-only bots for
+  100,000 new rounds (`-rounds 50000` with seeds 3 and 4) and made $0.41 ± 0.33 a round:
+  small, but probably real.
 - **Against random traders, counting does improve the guess.** Error drops from 0.713 to
   0.658, and when the counter says 60-70% it is right 63.3% of the time.
 - **Against bots that sell on purpose, it gets overconfident.** When it says 60-70% it is
