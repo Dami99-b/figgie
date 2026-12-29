@@ -78,6 +78,28 @@ let%expect_test "a tie splits the bonus to the cent" =
   [%expect {| (13.34 13.33 13.33 -40) |}]
 ;;
 
+(* Five spades make clubs the likely goal, so seat 0 wants clubs without holding any. *)
+let%expect_test "a bot with none of a suit still outbids for it" =
+  let round =
+    Round.of_hands ~deck [| hand 5 0 2 3; hand 2 4 2 2; hand 2 3 2 3; hand 3 3 2 2 |]
+  in
+  act round 1 (Bid { suit = Clubs; price = 1 });
+  let view = Round.view round ~seat:0 in
+  let bot = Bot.create Hand_only ~rng:(Random.State.make [| 1 |]) ~dealt:view in
+  let raised =
+    List.find_map (List.range 0 100) ~f:(fun _ ->
+      match Bot.act bot view with
+      | Some (Bid { suit = Clubs; price }) -> Some price
+      | _ -> None)
+  in
+  print_s [%message (raised : int option)];
+  [%expect
+    {|
+    (Quoted (seat 1) (side Bid) (suit Clubs) (price 1))
+    (raised (2))
+    |}]
+;;
+
 (* Hundreds of whole games between every kind of bot. *)
 let%test_unit "no card or chip is ever created, and the counter is never fooled" =
   for seed = 1 to 300 do

@@ -86,6 +86,7 @@ let edge = 1.
 let trade_on_value t belief (view : View.t) : Action.t option =
   let suit = random_suit t.rng in
   let { Market.Book.bid; offer } = Per_suit.get view.market suit in
+  let holding = Per_suit.get view.hand suit in
   let most_we_pay =
     Float.iround_down_exn (Valuation.buy_value belief view suit -. edge)
   in
@@ -97,7 +98,7 @@ let trade_on_value t belief (view : View.t) : Action.t option =
   in
   match theirs offer, theirs bid with
   | Some offer, _ when offer.price <= most_we_pay -> Some (Buy suit)
-  | _, Some bid when bid.price >= least_we_take -> Some (Sell suit)
+  | _, Some bid when holding > 0 && bid.price >= least_we_take -> Some (Sell suit)
   | _ ->
     if Random.State.bool t.rng
     then (

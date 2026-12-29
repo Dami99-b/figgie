@@ -57,13 +57,13 @@ at the goal suit: 0 is perfect, 0.75 is what you get by always saying 25% each.
 
 | table                     | bot          |  money ($)    | error |
 | ------------------------- | ------------ | ------------: | ----: |
-| vs 1 hand-only, 2 noise   | card-counter | +60.62 ± 1.18 | 0.658 |
-|                           | hand-only    | +58.55 ± 1.14 | 0.707 |
-|                           | noise        | -59.58 ± 0.65 |     - |
-| 1 counter vs 3 hand-only  | card-counter |  +2.41 ± 1.06 | 0.725 |
-|                           | hand-only    |  -0.80 ± 0.35 | 0.709 |
-| 3 counters vs 1 hand-only | card-counter |  +0.15 ± 0.34 | 0.725 |
-|                           | hand-only    |  -0.45 ± 1.03 | 0.709 |
+| vs 1 hand-only, 2 noise   | card-counter | +59.59 ± 1.18 | 0.658 |
+|                           | hand-only    | +58.97 ± 1.16 | 0.713 |
+|                           | noise        | -59.28 ± 0.66 |     - |
+| 1 counter vs 3 hand-only  | card-counter |  +0.71 ± 1.07 | 0.729 |
+|                           | hand-only    |  -0.24 ± 0.36 | 0.708 |
+| 3 counters vs 1 hand-only | card-counter |  +0.18 ± 0.34 | 0.729 |
+|                           | hand-only    |  -0.55 ± 1.02 | 0.709 |
 
 `noise` trades at random, `hand-only` prices cards from its own hand and never updates,
 `card-counter` also counts. Run it yourself with `dune exec figgie -- sim -rounds 10000`,
@@ -72,13 +72,14 @@ which also prints how often each stated probability came true.
 What this says:
 
 - **Most of the money comes from pricing cards at all.** Either probability bot takes about
-  $60 a round from random traders.
-- **Counting adds only a little money.** About $2 more against random traders, where the two
-  intervals still just overlap, and $2.41 a round in a field of hand-only bots.
-- **Against random traders, counting works as intended.** Error drops from 0.707 to 0.658,
-  and when the counter says 60-70% it is right 63.5% of the time.
+  $59 a round from random traders.
+- **Counting is not shown to earn more.** The counter finishes slightly ahead at all three
+  tables, but by less than the margin of error each time. Running it again with `-seed 2`
+  gave the same picture.
+- **Against random traders, counting does improve the guess.** Error drops from 0.713 to
+  0.658, and when the counter says 60-70% it is right 63.3% of the time.
 - **Against bots that sell on purpose, it gets overconfident.** When it says 60-70% it is
-  right only 52-54% of the time, and its error is slightly worse than not counting. A player
+  right only 51-52% of the time, and its error is slightly worse than not counting. A player
   chooses which card to sell, and that choice carries information this bot ignores.
 
 ## What is approximate
