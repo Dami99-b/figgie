@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5.3"
+      - name: Install libraries
+        run: opam install . --deps-only
+      - name: Build
+        run: opam exec -- dune build
+      - name: Test
+        run: opam exec -- dune runtest
+      - name: Check formatting
+        run: |
+          opam install "ocamlformat.$(grep '^version' .ocamlformat | cut -d= -f2 | tr -d ' ')"
+          opam exec -- dune build @fmt
+      - name: Play a short round end to end
+        run: opam exec -- dune exec figgie -- play -seconds 5 -pace 0.2 < /dev/null
+      - name: Bots against bots
+        run: opam exec -- dune exec figgie -- sim -rounds 1000

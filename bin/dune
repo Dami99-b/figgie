@@ -1,0 +1,6 @@
+(executable
+ (name main)
+ (public_name figgie)
+ (libraries core async core_unix.command_unix figgie figgie.net)
+ (preprocess
+  (pps ppx_jane)))

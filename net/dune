@@ -1,0 +1,6 @@
+(library
+ (name figgie_net)
+ (public_name figgie.net)
+ (libraries core async figgie)
+ (preprocess
+  (pps ppx_jane)))

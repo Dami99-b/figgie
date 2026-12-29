@@ -1,0 +1,6 @@
+(library
+ (name figgie_tests)
+ (libraries core figgie)
+ (inline_tests)
+ (preprocess
+  (pps ppx_jane)))
